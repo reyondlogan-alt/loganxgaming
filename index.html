@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logan\X | Gaming & Tech Content Creator</title>
+    <!-- Google Fonts: Orbitron for Gaming Headers & Inter for Clean Body Text -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <style>
+        /* =========================================
+           CSS VARIABLES & THEME SETUP
+           ========================================= */
+        :root {
+            --bg-primary: #09090b;
+            --bg-secondary: #121216;
+            --bg-card: #18181f;
+            --accent-primary: #FF0000;
+            --accent-hover: #cc0000;
+            --accent-glow: rgba(255, 0, 0, 0.35);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(9, 9, 11, 0.78);
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* =========================================
+           RESET & GLOBAL STYLES
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-primary);
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .accent-text {
+            color: var(--accent-primary);
+        }
+
+        /* =========================================
+           GLASS-MORPHISM NAVBAR
+           ========================================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition-fast);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .logo span {
+            color: var(--accent-primary);
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            position: relative;
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent-primary);
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background-color: var(--accent-primary);
+            color: var(--text-primary);
+            padding: 0.6rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-fast);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* =========================================
+           HERO SECTION (90VH)
+           ========================================= */
+        .hero {
+            min-height: 90vh;
+            padding-top: 75px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: 
+                radial-gradient(circle at 75% 30%, rgba(255, 0, 0, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(255, 0, 0, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Subtle Tech Grid Overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 45px 45px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ff4d4d;
+            margin-bottom: 1.5rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-primary);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.75rem, 6.5vw, 4.75rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-handle {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.95rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-primary);
+            color: var(--text-primary);
+            box-shadow: 0 6px 25px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 32px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-primary);
+            background-color: rgba(255, 0, 0, 0.08);
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        /* =========================================
+           LATEST VIDEOS SECTION (RSS FEED)
+           ========================================= */
+        .videos-section {
+            background-color: var(--bg-primary);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .video-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-primary);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 0, 0, 0.15);
+        }
+
+        .thumbnail-wrapper {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .thumbnail-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .video-card:hover .thumbnail-wrapper img {
+            transform: scale(1.08);
+            opacity: 0.85;
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .video-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-icon {
+            width: 56px;
+            height: 56px;
+            background-color: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.25rem;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: scale(0.85);
+            transition: var(--transition-fast);
+        }
+
+        .video-card:hover .play-icon {
+            transform: scale(1);
+        }
+
+        .video-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .video-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 1.25rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .watch-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+        }
+
+        .video-card:hover .watch-link {
+            color: var(--accent-primary);
+        }
+
+        /* Loading Skeleton / Status Message */
+        .feed-status {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px dashed var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+           ABOUT & STATS SECTION
+           ========================================= */
+        .about-section {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .gear-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .gear-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gear-tag i {
+            color: var(--accent-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            font-size: 1.75rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           CONTACT SECTION
+           ========================================= */
+        .contact-section {
+            background-color: var(--bg-primary);
+        }
+
+        .contact-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.75rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.15);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .form-feedback {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #4ade80;
+            display: none;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent-primary);
+            color: var(--text-primary);
+            border-color: var(--accent-primary);
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 6px 18px var(--accent-glow);
+        }
+
+        .footer-copy {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN (TABLET & MOBILE)
+           ========================================= */
+        @media (max-width: 992px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: rgba(9, 9, 11, 0.96);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                padding: 2rem 1.5rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                transform: translateY(-150%);
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition-smooth);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper {
+                padding: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         FIXED GLASS-MORPHISM NAVBAR
+         ========================================= -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">LOGAN<span>\X</span></a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#videos" class="nav-link">Latest Videos</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                            <i class="fa-brands fa-youtube"></i> Subscribe
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================================
+         90VH HERO SECTION
+         ========================================= -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <span>LIVE STREAMS & CLUTCH GAMEPLAY</span>
+                </div>
+
+                <h1 class="hero-title">LOGAN<span class="accent-text">\X</span></h1>
+                <p class="hero-handle">@ytLoganxgaming</p>
+                <p class="hero-subtitle">
+                    High-octane tactical shooters, intense livestreams, and pure gaming entertainment. Join the squad and never miss a match-point clutch.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <i class="fa-brands fa-youtube"></i> Subscribe on YouTube
+                    </a>
+                    <a href="#videos" class="btn btn-secondary">
+                        <i class="fa-solid fa-play"></i> Watch Latest Uploads
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         AUTOMATIC YOUTUBE VIDEO FEED (RSS2JSON)
+         ========================================= -->
+    <section id="videos" class="videos-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Fresh Content</span>
+                <h2 class="section-title">LATEST <span class="accent-text">UPLOADS</span></h2>
+            </div>
+
+            <div class="video-grid" id="videoGrid">
+                <div class="feed-status">
+                    <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: var(--accent-primary); margin-bottom: 0.75rem;"></i>
+                    <p>Fetching latest videos from @ytLoganxgaming...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         ABOUT & CHANNEL STATS SECTION
+         ========================================= -->
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Behind The Screen</span>
+                <h2 class="section-title">ABOUT <span class="accent-text">LOGAN\X</span></h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Pure Gaming Experience. Zero Filler.</h3>
+                    <p>
+                        Welcome to the official hub of <strong>Logan\X</strong> (@ytLoganxgaming). Dedicated to delivering raw, unscripted gaming action—from high-stakes Valorant ranked grinds to adrenaline-fueled simulation runs and community livestreams.
+                    </p>
+                    <p>
+                        Whether you're here for crisp headshots, chaotic squad moments, or late-night chill streams, hit subscribe and become part of the growing community.
+                    </p>
+
+                    <div class="gear-tags">
+                        <span class="gear-tag"><i class="fa-solid fa-crosshairs"></i> Competitive FPS</span>
+                        <span class="gear-tag"><i class="fa-solid fa-tower-broadcast"></i> Live Streaming</span>
+                        <span class="gear-tag"><i class="fa-solid fa-bolt"></i> Daily Shorts</span>
+                        <span class="gear-tag"><i class="fa-solid fa-headset"></i> Squad Challenges</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-brands fa-youtube"></i></div>
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Subscribers Goal</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+                        <div class="stat-number">250K+</div>
+                        <div class="stat-label">Total Views</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-video"></i></div>
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Videos & Streams</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-number">1080p60</div>
+                        <div class="stat-label">Stream Quality</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         CONTACT SECTION
+         ========================================= -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Collaborate & Connect</span>
+                <h2 class="section-title">GET IN <span class="accent-text">TOUCH</span></h2>
+            </div>
+
+            <div class="contact-wrapper">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Your Name / Gamertag</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Inquiry Type</label>
+                        <input type="text" id="subject" class="form-control" placeholder="Sponsorship, Collab, or Fan Mail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" class="form-control" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                    </button>
+
+                    <div id="formFeedback" class="form-feedback">
+                        <i class="fa-solid fa-circle-check"></i> Message transmitted! Logan\X will get back to you soon.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Discord">
+                    <i class="fa-brands fa-discord"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="X (Twitter)">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+            <p class="footer-copy">
+                &copy; <span id="currentYear"></span> <strong>Logan\X</strong> (@ytLoganxgaming). All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         VANILLA JAVASCRIPT
+         ========================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set Current Year in Footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // 2. Mobile Hamburger Menu Toggle
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navLinks = document.getElementById('navLinks');
+            const navIcon = hamburgerBtn.querySelector('i');
+
+            hamburgerBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                if (navLinks.classList.contains('active')) {
+                    navIcon.classList.remove('fa-bars');
+                    navIcon.classList.add('fa-xmark');
+                } else {
+                    navIcon.classList.remove('fa-xmark');
+                    navIcon.classList.add('fa-bars');
+                }
+            });
+
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    navIcon.classList.remove('fa-xmark');
+                    navIcon.classList.add('fa-bars');
+                });
+            });
+
+            // 3. Automatic YouTube Video Feed via RSS2JSON
+            const CHANNEL_ID = 'UC7R_aV-6yaZWpKYnv72hYKQ';
+            const RSS_URL = `https://youtube.com{CHANNEL_ID}`;
+            const API_URL = `https://rss2json.com{encodeURIComponent(RSS_URL)}`;
+            const videoGrid = document.getElementById('videoGrid');
+
+            async function fetchLatestVideos() {
+                try {
+                    const response = await fetch(API_URL);
+                    if (!response.ok) throw new Error('Network response failed');
+                    
+                    const data = await response.json();
+
+                    if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                        // Slice strictly the latest 3 videos
+                        const latestThree = data.items.slice(0, 3);
+                        videoGrid.innerHTML = '';
+
+                        latestThree.forEach(item => {
+                            // Parse Video ID from guid (format: "yt:video:VIDEO_ID")
+                            const videoId = item.guid && item.guid.includes(':') 
+                                ? item.guid.split(':').pop() 
+                                : '';
+                            
+                            const videoUrl = `https://youtube.com{videoId}`;
+                            const thumbnailUrl = `https://ytimg.com{videoId}/hqdefault.jpg`;
+                            
+                            // Format publish date
+                            const pubDate = new Date(item.pubDate).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                            });
+
+                            const card = document.createElement('article');
+                            card.className = 'video-card';
+                            card.innerHTML = `
+                                <a href="${videoUrl}" target="_blank" rel="noopener noreferrer" class="thumbnail-wrapper">
+                                    <img src="${thumbnailUrl}" alt="${escapeHTML(item.title)}" loading="lazy">
+                                    <div class="play-overlay">
+                                        <div class="play-icon">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="video-info">
+                                    <div>
+                                        <div class="video-meta">
+                                            <i class="fa-regular fa-calendar"></i>
+                                            <span>${pubDate}</span>
+                                        </div>
+                                        <h3 class="video-title">
+                                            <a href="${videoUrl}" target="_blank" rel="noopener noreferrer">
+                                                ${escapeHTML(item.title)}
+                                            </a>
+                                        </h3>
+                                    </div>
+                                    <a href="${videoUrl}" target="_blank" rel="noopener noreferrer" class="watch-link">
+                                        Watch Now <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            `;
+                            videoGrid.appendChild(card);
+                        });
+                    } else {
+                        throw new Error('No videos returned from feed');
+                    }
+                } catch (error) {
+                    console.error('YouTube Feed Error:', error);
+                    videoGrid.innerHTML = `
+                        <div class="feed-status">
+                            <i class="fa-brands fa-youtube fa-2x" style="color: var(--accent-primary); margin-bottom: 0.75rem;"></i>
+                            <p style="margin-bottom: 1rem;">Unable to load live feed right now. Check out the latest videos directly on YouTube!</p>
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                Visit Channel
+                            </a>
+                        </div>
+                    `;
+                }
+            }
+
+            // Helper to sanitize titles against XSS
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            fetchLatestVideos();
+
+            // 4. Contact Form Submission Handler
+            const contactForm = document.getElementById('contactForm');
+            const formFeedback = document.getElementById('formFeedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formFeedback.style.display = 'block';
+                contactForm.reset();
+                setTimeout(() => {
+                    formFeedback.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
